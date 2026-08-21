@@ -4,6 +4,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import HeroProfileCard from "@/components/hero/HeroProfileCard";
 import TechPills from "@/components/hero/TechPills";
+import { personal } from "@/data/personal";
 
 export default function Hero() {
   return (
@@ -33,9 +34,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">
-            I build scalable backend systems, secure REST APIs, and modern web
-            applications with a focus on performance, maintainability, and user
-            experience.
+            {personal.description}
           </p>
 
           {/* CTA Buttons */}
