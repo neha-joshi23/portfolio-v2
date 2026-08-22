@@ -1,30 +1,28 @@
-import { experience } from "@/data/experience";
-import ExperienceCard from "@/components/experience/ExperienceCard";
+import StickyExperience from "@/components/experience/StickyExperience";
 
 export default function Experience() {
   return (
-    <section className="py-32">
-      <div className="container">
-        <div className="max-w-2xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary">
+    <section
+          id="experience" className="scroll-mt-24 py-20">
+      <div className="container mx-auto">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm uppercase tracking-[0.3em] text-primary">
             Experience
           </p>
 
-          <h2 className="mt-4 text-5xl font-bold">
-            Building products that scale.
+          <h2 className="mt-4 text-5xl font-bold tracking-tight">
+            My Engineering Journey
           </h2>
 
-          <p className="mt-6 text-muted-foreground">
+          <p className="mt-5 text-muted-foreground">
             A journey through the teams I've worked with,
             the systems I've built, and the impact I've delivered.
           </p>
         </div>
+      </div>
 
-        <div className="mt-20 flex justify-center">
-  <div className="w-full max-w-6xl">
-    <ExperienceCard experience={experience[0]} />
-  </div>
-</div>
+      <div className="mt-12">
+        <StickyExperience />
       </div>
     </section>
   );

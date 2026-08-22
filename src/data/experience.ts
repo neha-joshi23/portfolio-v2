@@ -8,11 +8,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-type Metric = {
-  value: string;
-  label: string;
-};
-
 type Technology = {
   name: string;
   icon: LucideIcon;
@@ -33,12 +28,16 @@ export type Experience = {
 
   overview: string;
 
-  metrics: Metric[];
+  metrics: {
+    value: string;
+    label: string;
+  }[];
 
   highlights: string[];
 
   technologies: Technology[];
 };
+
 export const experience: Experience[] = [
   {
     company: "Digital Regenesys",
@@ -46,10 +45,10 @@ export const experience: Experience[] = [
     duration: "Mar 2024 – Dec 2025",
 
     accent: {
-  border: "border-blue-500/20",
-  glow: "shadow-blue-500/10",
-  badge: "bg-blue-500/10",
-},
+      border: "border-blue-500/20",
+      glow: "shadow-blue-500/10",
+      badge: "bg-blue-500/10",
+    },
 
     overview:
       "Built scalable CRM platforms and high-performance backend services powering enterprise workflows and modern REST APIs.",
@@ -106,16 +105,14 @@ export const experience: Experience[] = [
 
   {
     company: "Sieva Networks",
-
     role: "Senior PHP Developer",
-
     duration: "Apr 2022 – Mar 2024",
 
     accent: {
-  border: "border-violet-500/20",
-  glow: "shadow-violet-500/10",
-  badge: "bg-violet-500/10",
-},
+      border: "border-violet-500/20",
+      glow: "shadow-violet-500/10",
+      badge: "bg-violet-500/10",
+    },
 
     overview:
       "Designed high-throughput backend systems, optimized database performance, and led engineering improvements across mission-critical products.",
@@ -172,16 +169,14 @@ export const experience: Experience[] = [
 
   {
     company: "BAMKO India",
-
     role: "PHP Developer",
-
     duration: "Jan 2019 – Dec 2021",
 
     accent: {
-  border: "border-emerald-500/20",
-  glow: "shadow-emerald-500/10",
-  badge: "bg-emerald-500/10",
-},
+      border: "border-emerald-500/20",
+      glow: "shadow-emerald-500/10",
+      badge: "bg-emerald-500/10",
+    },
 
     overview:
       "Built reusable backend architecture, modernized legacy applications, and delivered maintainable business solutions using PHP and CodeIgniter.",
@@ -235,5 +230,4 @@ export const experience: Experience[] = [
       },
     ],
   },
-  
 ];

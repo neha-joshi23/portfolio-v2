@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import {
-  useMotionValueEvent,
+  motion,
   useScroll,
   useTransform,
 } from "framer-motion";
+
 import { experience } from "@/data/experience";
+import ExperienceCard from "./ExperienceCard";
 
 export default function StickyExperience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,24 +18,11 @@ export default function StickyExperience() {
     offset: ["start start", "end end"],
   });
 
-  const progress = useTransform(
+  const cardProgress = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, experience.length]
+    [0, experience.length - 1]
   );
-
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useMotionValueEvent(progress, "change", (latest) => {
-    const index = Math.min(
-      experience.length - 1,
-      Math.floor(latest)
-    );
-
-    setActiveIndex(index);
-  });
-
-  const current = experience[activeIndex];
 
   return (
     <section
@@ -43,35 +32,68 @@ export default function StickyExperience() {
         height: `${experience.length * 100}vh`,
       }}
     >
-      <div className="sticky top-0 flex h-screen items-center justify-center">
-        <div
-          className="
-            flex
-            h-[500px]
-            w-full
-            max-w-[860px]
-            items-center
-            justify-center
-            rounded-[30px]
-            border
-            border-border
-            bg-card
-            shadow-xl
-          "
-        >
-          <div className="text-center">
-            <p className="text-sm uppercase tracking-[0.25em] text-muted-foreground">
-              {current.duration}
-            </p>
+      <div className="sticky top-24 flex h-[calc(100vh-6rem)] items-start justify-center overflow-hidden pt-8">
+        <div className="relative h-[560px] w-full max-w-[860px]">
 
-            <h2 className="mt-4 text-4xl font-bold">
-              {current.role}
-            </h2>
+          {experience.map((item, index) => {
+            const start = index;
 
-            <p className="mt-2 text-lg text-muted-foreground">
-              {current.company}
-            </p>
-          </div>
+            const enterStart = start - 0.15;
+            const activeStart = start;
+            const leaveStart = start + 0.72;
+            const leaveEnd = start + 1;
+
+            const opacity = useTransform(
+              cardProgress,
+              [enterStart, activeStart, leaveStart, leaveEnd],
+              [
+                index === 0 ? 1 : 0,
+                1,
+                index === experience.length - 1 ? 1 : 0,
+                0,
+              ]
+            );
+
+            const y = useTransform(
+              cardProgress,
+              [enterStart, activeStart, leaveStart, leaveEnd],
+              [
+                index === 0 ? 0 : 35,
+                0,
+                -10,
+                -35,
+              ]
+            );
+
+            const scale = useTransform(
+              cardProgress,
+              [enterStart, activeStart, leaveStart, leaveEnd],
+              [
+                index === 0 ? 1 : 0.97,
+                1,
+                0.985,
+                0.96,
+              ]
+            );
+
+            const zIndex = experience.length - index;
+
+            return (
+              <motion.div
+                key={`${item.company}-${item.role}`}
+                style={{
+                  opacity,
+                  y,
+                  scale,
+                  zIndex,
+                }}
+                className="absolute inset-0"
+              >
+                <ExperienceCard experience={item} />
+              </motion.div>
+            );
+          })}
+
         </div>
       </div>
     </section>
